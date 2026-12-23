@@ -1,0 +1,165 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.2185, 28.6250]
+      },
+      "properties": {
+        "id": "HAZ-001",
+        "title": "Incomplete Flyover - Bridge End Gap",
+        "description": "CRITICAL: Flyover terminates abruptly into missing span. Elevated drop hazard ahead. DO NOT PROCEED.",
+        "hazard_type": "BRIDGE_CLOSED",
+        "road_quality": "DANGER",
+        "severity_radius_meters": 150.0,
+        "detected_via": "PlanetScope 3m Daily Satellite",
+        "last_verified": "2026-09-09T06:30:00Z",
+        "recommended_speed_kmh": 0,
+        "audio_warning_hi": "चेतावनी! 500 मीटर आगे फ्लाईओवर अधूरा है और रास्ता बंद है! तुरंत गाड़ी धीमी करें और नीचे सर्विस लेन लें!",
+        "audio_warning_en": "Alert! Incomplete bridge detected 500 meters ahead. Road terminated. Slow down and take the service lane!"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.2250, 28.6320]
+      },
+      "properties": {
+        "id": "HAZ-002",
+        "title": "Severe Deep Crater Potholes (100m Stretch)",
+        "description": "Heavy asphalt degradation and 8-inch deep crater holes. Extreme vehicle axle and tyre damage risk.",
+        "hazard_type": "DANGEROUS_POTHOLES",
+        "road_quality": "DANGER",
+        "severity_radius_meters": 100.0,
+        "detected_via": "PlanetScope Daily + Crowd Telemetry",
+        "last_verified": "2026-09-09T07:15:00Z",
+        "recommended_speed_kmh": 15,
+        "audio_warning_hi": "सावधान! 500 मीटर आगे सड़क पर लगातार 100 मीटर तक गहरे गड्ढे हैं। गति 20 किमी प्रति घंटा करें।",
+        "audio_warning_en": "Caution! Severe deep potholes for 100 meters starting in 500 meters. Reduce speed to 20 km/h."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.2340, 28.6410]
+      },
+      "properties": {
+        "id": "HAZ-003",
+        "title": "Under-Construction Highway & Heavy Machinery",
+        "description": "Single-lane bottleneck due to metro/highway beam placement. Heavy construction dust and low visibility.",
+        "hazard_type": "CONSTRUCTION_AHEAD",
+        "road_quality": "CONSTRUCTION",
+        "severity_radius_meters": 200.0,
+        "detected_via": "PlanetScope 3m Constellation",
+        "last_verified": "2026-09-09T05:00:00Z",
+        "recommended_speed_kmh": 25,
+        "audio_warning_hi": "ध्यान दें! 500 मीटर आगे निर्माण कार्य चल रहा है। केवल एक लेन खुली है।",
+        "audio_warning_en": "Notice: Road construction and heavy machinery 500 meters ahead. Merge into single lane."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.2410, 28.6480]
+      },
+      "properties": {
+        "id": "HAZ-004",
+        "title": "Flooded Underpass / Waterlogged Stretch",
+        "description": "High water accumulation exceeding 2 feet. Low clearance vehicles risking engine water ingress.",
+        "hazard_type": "FLOODED_ROAD",
+        "road_quality": "DANGER",
+        "severity_radius_meters": 120.0,
+        "detected_via": "PlanetScope Sentinel Surface Reflectance",
+        "last_verified": "2026-09-09T08:10:00Z",
+        "recommended_speed_kmh": 10,
+        "audio_warning_hi": "चेतावनी! 500 मीटर आगे अंडरपास में भारी जलभराव है। पानी 2 फीट गहरा है।",
+        "audio_warning_en": "Warning! Flooded underpass 500 meters ahead with deep water. Avoid or drive very slow."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.2050, 28.6100]
+      },
+      "properties": {
+        "id": "HAZ-005",
+        "title": "National Express Highway - Smooth Stretch",
+        "description": "Newly carpeted 6-lane asphalt road in prime condition. Zero potholes detected.",
+        "hazard_type": "SMOOTH_STRETCH",
+        "road_quality": "SMOOTH",
+        "severity_radius_meters": 5000.0,
+        "detected_via": "PlanetScope Daily Verification",
+        "last_verified": "2026-09-09T04:00:00Z",
+        "recommended_speed_kmh": 80,
+        "audio_warning_hi": "सड़क बिल्कुल साफ़ और बढ़िया है। सुरक्षित यात्रा करें।",
+        "audio_warning_en": "Road condition is smooth and clear. Have a safe journey."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.2395, 26.2310]
+      },
+      "properties": {
+        "id": "HAZ-006",
+        "title": "Gwalior Fort Approach - Severe Road Surface Degradation",
+        "description": "Steep incline with multiple crater potholes and loose gravel. Slow vehicle speed recommended.",
+        "hazard_type": "DANGEROUS_POTHOLES",
+        "road_quality": "DANGER",
+        "severity_radius_meters": 120.0,
+        "detected_via": "PlanetScope Daily + AI Road Vision",
+        "last_verified": "2026-09-20T08:00:00Z",
+        "recommended_speed_kmh": 20,
+        "audio_warning_hi": "सावधान! 500 मीटर आगे ग्वालियर फोर्ट मार्ग पर गहरे गड्ढे और फिसलन है। गति 20 किमी प्रति घंटा करें।",
+        "audio_warning_en": "Caution! Severe potholes and gravel on approach ahead. Reduce speed to 20 km/h."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.2250, 26.2200]
+      },
+      "properties": {
+        "id": "HAZ-007",
+        "title": "NH-44 Bypass Flyover Under-Construction",
+        "description": "Flyover expansion in progress with single lane diversion. Heavy construction vehicles active.",
+        "hazard_type": "CONSTRUCTION_AHEAD",
+        "road_quality": "CONSTRUCTION",
+        "severity_radius_meters": 200.0,
+        "detected_via": "PlanetScope 3m Constellation",
+        "last_verified": "2026-09-20T06:30:00Z",
+        "recommended_speed_kmh": 30,
+        "audio_warning_hi": "ध्यान दें! 500 मीटर आगे NH-44 बाईपास पर निर्माण कार्य चल रहा है।",
+        "audio_warning_en": "Notice: Highway construction 500 meters ahead. Follow single lane diversion."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.1820, 26.2150]
+      },
+      "properties": {
+        "id": "HAZ-008",
+        "title": "Waterlogged Railway Underpass",
+        "description": "Monsoon water accumulation exceeding 1.5 feet. Risk of engine stalling for low hatchback cars.",
+        "hazard_type": "FLOODED_ROAD",
+        "road_quality": "DANGER",
+        "severity_radius_meters": 100.0,
+        "detected_via": "Sentinel-2 Surface Reflectance",
+        "last_verified": "2026-09-20T09:15:00Z",
+        "recommended_speed_kmh": 10,
+        "audio_warning_hi": "चेतावनी! 500 मीटर आगे रेलवे अंडरपास में जलभराव है।",
+        "audio_warning_en": "Warning! Flooded railway underpass ahead. Avoid or proceed with caution."
+      }
+    }
+  ]
+}

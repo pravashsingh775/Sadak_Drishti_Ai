@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: sadak_drishti_db
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-sadak_drishti}
+      - POSTGRES_USER=${POSTGRES_USER:-sadak}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-sadak_change_me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sadak} -d ${POSTGRES_DB:-sadak_drishti}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sadak_drishti_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DATABASE_URL=postgresql+psycopg2://${POSTGRES_USER:-sadak}:${POSTGRES_PASSWORD:-sadak_change_me}@db:5432/${POSTGRES_DB:-sadak_drishti}
+      - BACKEND_CORS_ORIGINS=${BACKEND_CORS_ORIGINS:-["http://localhost:5173"]}
+      - STAGE_1_WARNING_METERS=500
+      - STAGE_2_CRITICAL_METERS=200
+      - PLANET_API_KEY=${PLANET_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
+    container_name: sadak_drishti_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+

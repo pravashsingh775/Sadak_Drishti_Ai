@@ -1,0 +1,19 @@
+{
+  "name": "Sadak Drishti (सड़क दृष्टि) - Indian Road Navigation",
+  "short_name": "SadakDrishti",
+  "description": "Enterprise AI Satellite Road Safety & Risk-Aware Navigation for Indian Highways and Cities",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
