@@ -152,6 +152,25 @@ This starts the frontend, backend, and PostgreSQL/PostGIS database.
 The Compose file contains development defaults. Replace database credentials
 and configure explicit CORS origins before exposing a deployment to a network.
 
+## ☁️ Free demo deployment (Render)
+
+The repository includes a Render Blueprint for a static frontend and Docker
+backend. It uses SQLite seeded with sample hazards, so no database credentials
+are required for a read-only demo.
+
+1. Open [Deploy on Render](https://render.com/deploy?repo=https://github.com/pravashsingh775/Sadak_Drishti_Ai),
+   sign in, and connect your GitHub account if prompted.
+2. Select the `main` branch and review the two services in `render.yaml`.
+3. Deploy them on the **Free** plan.
+4. Once both services are live, share the frontend URL:
+   `https://sadak-drishti-ai-web.onrender.com`.
+
+The free backend sleeps after inactivity and can take about a minute to wake.
+Its filesystem is temporary, so sample data is reseeded after restarts and
+user-generated data is not persistent. Free hosting is for portfolio demos,
+not production or safety-critical navigation. Do not add a payment method
+unless you have reviewed the provider's current usage and billing limits.
+
 ## 🔌 Optional providers
 
 Set provider credentials in an untracked backend or root `.env` file:

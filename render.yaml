@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: sadak-drishti-ai-api
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:////tmp/sadak_drishti.db
+      - key: BACKEND_CORS_ORIGINS
+        value: https://sadak-drishti-ai-web.onrender.com
+      - key: GUNICORN_WORKERS
+        value: "1"
+      - key: LOG_LEVEL
+        value: INFO
+
+  - type: web
+    name: sadak-drishti-ai-web
+    runtime: static
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://sadak-drishti-ai-api.onrender.com/api/v1
