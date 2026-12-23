@@ -9,6 +9,7 @@
 An AI-assisted road intelligence and navigation prototype that brings hazard
 awareness, route planning, and road-condition context into one experience.
 
+[Open the live demo](https://sadak-drishti-ai-web.onrender.com) ·
 [Explore the architecture](#-architecture) ·
 [Run locally](#-run-locally) ·
 [See the project poster](#-project-poster)
