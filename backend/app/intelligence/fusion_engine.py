@@ -107,7 +107,8 @@ class RoadIntelligenceFusionEngine:
             )
 
         # If high weather flood risk, inject waterlogging advisory
-        if weather_flood.get("flood_risk_score", 0.0) >= 0.70:
+        flood_risk_score = weather_flood.get("flood_risk_score")
+        if flood_risk_score is not None and flood_risk_score >= 0.70:
             fused_hazards.append(
                 {
                     "id": "HAZ-WEATHER-FLOOD",

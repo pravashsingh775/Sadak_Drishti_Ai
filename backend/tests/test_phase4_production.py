@@ -61,6 +61,40 @@ def test_corridor_endpoint_caches(client):
     assert "cache_age_seconds" in body and "cached_at" in body
 
 
+@pytest.mark.asyncio
+async def test_corridor_fusion_handles_unavailable_weather_score(monkeypatch):
+    from app.intelligence.fusion_engine import RoadIntelligenceFusionEngine
+
+    engine = RoadIntelligenceFusionEngine()
+
+    async def unavailable_weather(*args, **kwargs):
+        return {
+            "flood_risk_score": None,
+            "risk_category": "WEATHER_UNAVAILABLE",
+            "precipitation_mm": None,
+            "data_available": False,
+        }
+
+    async def no_events(*args, **kwargs):
+        return []
+
+    async def no_scene(*args, **kwargs):
+        return None
+
+    monkeypatch.setattr(engine.weather_provider, "get_flood_risk", unavailable_weather)
+    monkeypatch.setattr(engine.govt_provider, "fetch_road_closures", no_events)
+    monkeypatch.setattr(engine.govt_provider, "fetch_construction", no_events)
+    monkeypatch.setattr(engine.incident_provider, "fetch_active_incidents", no_events)
+    monkeypatch.setattr(engine.satellite_provider, "get_latest_scene", no_scene)
+
+    result = await engine.fuse_corridor_intelligence(
+        [77.1, 28.5, 77.4, 28.7], 28.6, 77.25
+    )
+
+    assert result["weather_status"]["risk_category"] == "WEATHER_UNAVAILABLE"
+    assert result["active_hazards"] == []
+
+
 def test_invalid_bbox_rejected(client):
     r = client.get(
         "/api/v1/road-intelligence/corridor",
