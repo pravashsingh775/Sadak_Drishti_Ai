@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" role="img" aria-labelledby="title desc">
+  <title id="title">Sadak Drishti AI system architecture</title>
+  <desc id="desc">A browser-based React map connects to a FastAPI backend. Backend APIs use road intelligence and routing services, which connect to optional external providers and SQLite or PostgreSQL/PostGIS storage.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081426"/>
+      <stop offset="1" stop-color="#101f36"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#67e8f9"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#86efac"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+      .title { fill: #f8fafc; font-size: 34px; font-weight: 750; }
+      .subtitle { fill: #a9bdd3; font-size: 16px; }
+      .card { fill: #13253d; stroke: #2b4562; stroke-width: 1.5; }
+      .cardAccent { fill: #142b3c; stroke: #1d7b91; stroke-width: 1.5; }
+      .cardGreen { fill: #152d32; stroke: #28785b; stroke-width: 1.5; }
+      .heading { fill: #f1f5f9; font-size: 21px; font-weight: 700; }
+      .body { fill: #c4d2e2; font-size: 15px; }
+      .small { fill: #8fa7c0; font-size: 13px; }
+      .pill { fill: #0c1a2a; stroke: #2b4562; stroke-width: 1; }
+      .pillText { fill: #c7d8e8; font-size: 12px; font-weight: 600; }
+      .wire { fill: none; stroke: #67e8f9; stroke-width: 3; marker-end: url(#arrow); }
+      .wireGreen { fill: none; stroke: #86efac; stroke-width: 3; marker-end: url(#arrowGreen); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="820" rx="28" fill="url(#bg)"/>
+  <circle cx="1300" cy="95" r="165" fill="#164e63" opacity=".14"/>
+  <circle cx="120" cy="730" r="220" fill="#0e7490" opacity=".09"/>
+  <text x="64" y="72" class="title">Sadak Drishti AI</text>
+  <text x="64" y="104" class="subtitle">System architecture · current repository implementation</text>
+  <rect x="1195" y="48" width="180" height="34" rx="17" fill="#123d3a" stroke="#28785b"/>
+  <text x="1285" y="70" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="700">ROAD INTELLIGENCE</text>
+
+  <rect x="48" y="175" width="245" height="202" rx="20" class="card"/>
+  <text x="76" y="217" class="heading">Driver / Browser</text>
+  <text x="76" y="250" class="body">Explore the map</text>
+  <text x="76" y="276" class="body">Review routes and hazards</text>
+  <text x="76" y="302" class="body">Receive proximity alerts</text>
+  <rect x="76" y="327" width="95" height="27" rx="13" class="pill"/>
+  <text x="123" y="345" text-anchor="middle" class="pillText">Web client</text>
+
+  <rect x="350" y="155" width="330" height="242" rx="20" class="cardAccent"/>
+  <rect x="350" y="155" width="330" height="8" rx="4" fill="url(#accent)"/>
+  <text x="380" y="204" class="heading">Frontend</text>
+  <text x="380" y="237" class="body">React · TypeScript · Vite</text>
+  <text x="380" y="264" class="body">Leaflet map and navigation UI</text>
+  <text x="380" y="291" class="body">Hazard overlays · voice guidance</text>
+  <text x="380" y="318" class="body">REST API · hazard WebSocket</text>
+  <rect x="380" y="344" width="111" height="27" rx="13" class="pill"/>
+  <text x="435" y="362" text-anchor="middle" class="pillText">Port 5173</text>
+
+  <rect x="740" y="155" width="350" height="242" rx="20" class="cardAccent"/>
+  <rect x="740" y="155" width="350" height="8" rx="4" fill="url(#accent)"/>
+  <text x="770" y="204" class="heading">FastAPI backend</text>
+  <text x="770" y="237" class="body">Versioned REST API · /api/v1</text>
+  <text x="770" y="264" class="body">Routes · hazards · telemetry</text>
+  <text x="770" y="291" class="body">Road intelligence · satellite</text>
+  <text x="770" y="318" class="body">Health / readiness · /ws/hazards</text>
+  <rect x="770" y="344" width="111" height="27" rx="13" class="pill"/>
+  <text x="825" y="362" text-anchor="middle" class="pillText">Port 8000</text>
+
+  <rect x="740" y="475" width="350" height="245" rx="20" class="cardGreen"/>
+  <rect x="740" y="475" width="350" height="8" rx="4" fill="#34d399"/>
+  <text x="770" y="524" class="heading">Intelligence &amp; services</text>
+  <text x="770" y="557" class="body">Hazard fusion · freshness · confidence</text>
+  <text x="770" y="584" class="body">Proximity radar · 500 m / 200 m defaults</text>
+  <text x="770" y="611" class="body">Risk-aware route scoring</text>
+  <text x="770" y="638" class="body">Provider resilience · corridor cache</text>
+  <text x="770" y="681" class="small">Sample and provider data can vary in freshness.</text>
+
+  <rect x="1160" y="155" width="235" height="242" rx="20" class="card"/>
+  <text x="1187" y="204" class="heading">External providers</text>
+  <text x="1187" y="241" class="body">Open-Meteo</text>
+  <text x="1187" y="268" class="small">Weather context</text>
+  <text x="1187" y="304" class="body">OSRM</text>
+  <text x="1187" y="331" class="small">Route service</text>
+  <text x="1187" y="367" class="small">Optional: Planet · Gemini</text>
+
+  <rect x="1160" y="475" width="235" height="245" rx="20" class="card"/>
+  <text x="1187" y="524" class="heading">Persistence</text>
+  <text x="1187" y="565" class="body">SQLite</text>
+  <text x="1187" y="592" class="small">Local development</text>
+  <text x="1187" y="629" class="body">PostgreSQL / PostGIS</text>
+  <text x="1187" y="656" class="small">Docker Compose</text>
+  <text x="1187" y="691" class="small">SQLAlchemy · Alembic</text>
+
+  <path d="M293 269H338" class="wire"/>
+  <text x="315" y="251" text-anchor="middle" class="small">Browser UI</text>
+  <path d="M680 257H728" class="wire"/>
+  <text x="704" y="239" text-anchor="middle" class="small">REST</text>
+  <path d="M740 340H703V421H514V399" class="wireGreen"/>
+  <text x="603" y="442" text-anchor="middle" class="small">Hazard updates · WebSocket</text>
+  <path d="M915 397V463" class="wire"/>
+  <path d="M1090 260H1148" class="wire"/>
+  <text x="1118" y="242" text-anchor="middle" class="small">Provider calls</text>
+  <path d="M1090 600H1148" class="wire"/>
+  <text x="1119" y="582" text-anchor="middle" class="small">Read / write</text>
+
+  <text x="64" y="777" class="small">Optional providers require network access and, where applicable, server-side credentials.</text>
+</svg>

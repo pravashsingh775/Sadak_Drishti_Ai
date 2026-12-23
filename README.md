@@ -1,94 +1,213 @@
-# Sadak Drishti
+<div align="center">
 
-Sadak Drishti is a React and FastAPI road-safety application that combines map visualization, route calculation, hazard reporting, and optional live provider integrations.
+<img src="frontend/public/logo.png" alt="Sadak Drishti logo" width="112" />
 
-## Implemented areas
+# Sadak Drishti AI
 
-- React + TypeScript + Vite frontend with Leaflet, route navigation views, hazard overlays, voice announcements, and camera/HUD components.
-- FastAPI backend with route, hazard, telemetry, road-intelligence, satellite, authentication, health, and readiness endpoints.
-- Haversine-based proximity evaluation with configurable 500 m warning and 200 m critical thresholds.
-- SQLite for local development and PostgreSQL/PostGIS support through Docker configuration.
-- Open-Meteo weather, OSRM routing, and PlanetScope/Gemini integrations where credentials or network access are available.
-- Pytest backend coverage and a TypeScript/Vite production build.
+### Smarter navigation starts with knowing the road ahead.
 
-Provider and satellite availability is environment-dependent. The project includes sample hazard data and demo/simulated UI flows; do not treat fallback values or sample records as live road conditions.
+An AI-assisted road intelligence and navigation prototype that brings hazard
+awareness, route planning, and road-condition context into one experience.
 
-## Prerequisites
+[Explore the architecture](#-architecture) ·
+[Run locally](#-run-locally) ·
+[See the project poster](#-project-poster)
+
+</div>
+
+---
+
+## The idea
+
+Navigation can show where to go without telling drivers what the road is
+actually like. Sadak Drishti adds a road-safety intelligence layer to a
+navigation experience: view reported hazards, explore route options, and get
+proximity-based warnings.
+
+> **Prototype, not a certified safety or navigation system.** Hazard data can
+> include samples and simulated values; provider availability depends on
+> network access and configuration. Always follow official road signs and
+> current local guidance.
+
+## What is in this repository
+
+- **Interactive map experience** — React, TypeScript, Leaflet, route views,
+  hazard overlays, and navigation controls.
+- **Road hazard awareness** — hazard APIs, corridor intelligence, and
+  configurable proximity thresholds (500 m warning / 200 m critical by
+  default).
+- **Risk-aware route services** — route comparison and road-intelligence APIs,
+  with OSRM and weather-provider integrations where available.
+- **Live hazard channel** — a WebSocket endpoint for hazard updates.
+- **Optional intelligence providers** — PlanetScope and Gemini integrations
+  can be configured with server-side API keys.
+- **Flexible local stack** — SQLite for a lightweight setup; Docker Compose
+  provides PostgreSQL/PostGIS, the API, and the frontend.
+
+### What is planned vs. implemented
+
+The presentation poster illustrates the broader vision, including camera-based
+road detection and advance alerts. This repository does **not** currently
+implement or validate a YOLO/CNN road-damage detection model. The poster's
+illustrative “2 KM” callout is not a measured capability; the app's configured
+proximity defaults are 500 m and 200 m. Treat sample data and fallbacks as
+demonstrations, not live road truth.
+
+Authentication endpoints are intentionally **disabled** until real
+authentication and persistent user handling are configured.
+
+## 🗺️ Architecture
+
+<p align="center">
+  <img src="docs/images/architecture.svg" alt="Sadak Drishti system architecture: React and Leaflet frontend, FastAPI APIs and intelligence services, optional external providers, and SQLite or PostgreSQL/PostGIS storage" width="100%" />
+</p>
+
+**Request flow:** the browser calls the versioned FastAPI endpoints for routes,
+hazards, telemetry, and road intelligence. Backend services combine local
+hazard data with available provider responses, evaluate proximity and route
+conditions, and use the configured database. The WebSocket endpoint can
+broadcast hazard updates to connected clients.
+
+## 🖼️ Project poster
+
+<p align="center">
+  <img src="docs/images/sadak-drishti-poster.jpg" alt="Sadak Drishti AI concept poster from the project presentation" width="440" />
+</p>
+
+*Concept poster from the project presentation. Its camera-detection and 2 km
+alert panels describe the broader proposal, not verified capabilities of this
+repository.*
+
+## 🧰 Technology
+
+| Area | Technologies |
+| --- | --- |
+| Web app | React 18, TypeScript, Vite, Tailwind CSS, Leaflet |
+| API | Python, FastAPI, SQLAlchemy, Pydantic |
+| Data | SQLite locally; PostgreSQL/PostGIS in Docker Compose |
+| Integrations | Open-Meteo, OSRM, optional PlanetScope and Gemini |
+| Quality | Pytest, TypeScript compiler, Vite production build |
+
+## 🚀 Run locally
+
+### Requirements
 
 - Python 3.10+
 - Node.js 20+
 - Docker Desktop (optional)
 
-## Local setup
+### 1. Start the backend
 
-### Backend
-
-From the project root:
+From the repository root in PowerShell:
 
 ```powershell
-copy .env.example .env
-.\venv\Scripts\Activate.ps1
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r backend\requirements.txt
+Copy-Item .env.example .env
 python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000 --reload
 ```
 
-Or use the included Windows launcher:
+The API is at `http://localhost:8000`; interactive API documentation is at
+`http://localhost:8000/docs`.
+
+### 2. Start the frontend
+
+Open another terminal at the repository root:
 
 ```powershell
-.\start-backend.bat
-```
-
-The backend is available at `http://localhost:8000`; interactive docs are at `http://localhost:8000/docs`. Startup initializes and seeds the configured database when the sample database is empty.
-
-For a backend-local environment file, copy `backend\.env.example` to `backend\.env`.
-
-### Frontend
-
-In a second terminal:
-
-```powershell
-copy frontend\.env.example frontend\.env
-cd frontend
+Copy-Item frontend\.env.example frontend\.env
+Set-Location frontend
 npm install
 npm run dev
 ```
 
-The frontend is available at `http://localhost:5173`.
+Open `http://localhost:5173`. The frontend's API URL can be changed with
+`VITE_API_BASE_URL`. Keep provider secrets on the backend; never put them in
+`VITE_*` variables.
 
-`VITE_API_BASE_URL` may be changed for a remote backend. API keys are server configuration and should not be placed in `VITE_*` variables.
+### Run the Windows launchers
 
-## Docker
+The repository also includes `start-all.bat`, `start-backend.bat`, and
+`start-frontend.bat` for launching the local app on Windows.
 
-The Compose stack starts PostgreSQL/PostGIS, the backend, and the production frontend:
+## 🐳 Run with Docker
+
+From the repository root:
 
 ```powershell
 docker compose up --build
 ```
 
-Override database defaults and add provider credentials through environment variables or an untracked root `.env` file. Do not commit credentials.
+This starts the frontend, backend, and PostgreSQL/PostGIS database.
 
-- Frontend: `http://localhost:5173`
-- Backend: `http://localhost:8000`
-- Backend health: `http://localhost:8000/health`
-- Backend readiness: `http://localhost:8000/ready`
+| Service | Local URL |
+| --- | --- |
+| Frontend | `http://localhost:5173` |
+| Backend | `http://localhost:8000` |
+| API docs | `http://localhost:8000/docs` |
+| Health | `http://localhost:8000/health` |
+| Readiness | `http://localhost:8000/ready` |
 
-## Optional external providers
+The Compose file contains development defaults. Replace database credentials
+and configure explicit CORS origins before exposing a deployment to a network.
 
-- `PLANET_API_KEY`: enables authenticated PlanetScope provider features. The frontend falls back to a public high-resolution Esri basemap when no Planet key is supplied.
-- `GEMINI_API_KEY` or `GOOGLE_API_KEY`: enables the Gemini-backed Ask Maps response. Otherwise the backend uses its grounded local response.
-- Open-Meteo and OSRM public APIs are contacted without credentials. Availability and responses depend on network access and provider service status.
+## 🔌 Optional providers
 
-## Verification
+Set provider credentials in an untracked backend or root `.env` file:
 
-Run the backend tests:
+| Variable | Purpose |
+| --- | --- |
+| `PLANET_API_KEY` | Enables authenticated PlanetScope provider features |
+| `GEMINI_API_KEY` | Enables Gemini-backed Ask Maps responses |
+| `PLANET_API_URL` | Planet API endpoint; defaults to the Planet Data API |
+| `DATABASE_URL` | Database connection; defaults to local SQLite |
+| `BACKEND_CORS_ORIGINS` | Allowed browser origins |
+
+Open-Meteo and OSRM are public network services and need no key in the default
+setup. External service availability, coverage, and response quality are not
+guaranteed by this project.
+
+## ✅ Verify
+
+Run the backend tests from the repository root:
 
 ```powershell
-.\venv\Scripts\python.exe -m pytest backend/tests -q
+.\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-Run the frontend build:
+Build and type-check the frontend:
 
 ```powershell
-cd frontend
+Set-Location frontend
 npm run build
 ```
+
+## 📁 Repository map
+
+```text
+backend/
+  app/api/v1/       FastAPI endpoints
+  app/intelligence/ Road-risk, freshness, confidence, and fusion logic
+  app/providers/    Weather, satellite, and incident data providers
+  app/routing/      Route calculation and route scoring
+  app/services/     Road intelligence and supporting services
+  tests/            Backend test suite
+frontend/
+  src/components/   Map, navigation, alerts, and interface components
+  src/services/     Frontend API and voice services
+docs/images/        README poster and architecture diagram
+```
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. When contributing, distinguish verified
+live-provider behavior from sample data and simulated UI states.
+
+---
+
+<div align="center">
+
+**Sadak Drishti AI — smarter, safer, more informed journeys.**
+
+</div>
