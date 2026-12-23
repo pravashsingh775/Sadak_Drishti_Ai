@@ -22,7 +22,7 @@ USER appuser
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD-SHELL curl -fsS "http://localhost:${PORT:-8000}/health" || exit 1
+    CMD curl -fsS "http://localhost:${PORT:-8000}/health" || exit 1
 
 # Production: Gunicorn + Uvicorn ASGI workers (Stage 6)
 CMD ["gunicorn", "app.main:app", "-c", "gunicorn.conf.py"]
